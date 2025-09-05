@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import ProductManager from "./ProductManager";
 
 // --- Utilidades de red ---
 const API_BASE = "https://ixk9cqrvwl5t.share.zrok.io";
@@ -135,6 +136,7 @@ export default function App() {
         onCancel={() => setScreen("login")}
       />
     );
+    
   }
 
   if (screen === "dashboard") {
@@ -146,6 +148,12 @@ export default function App() {
           <Text style={styles.buttonText}>Cerrar sesión</Text>
         </TouchableOpacity>
       </View>
+    );
+  }
+
+  if (screen === "products") {
+    return (
+      <ProductManager onBack={() => setScreen("panel")} />
     );
   }
 
@@ -195,6 +203,14 @@ export default function App() {
       >
         <Text style={styles.buttonGhostText}>{faceRegistered ? "Actualizar rostro" : "Registrar rostro"}</Text>
       </TouchableOpacity>
+
+      <TouchableOpacity
+  style={styles.button}
+  onPress={() => setScreen("products")}
+>
+  <Text style={styles.buttonText}>📦 Gestión de Productos</Text>
+</TouchableOpacity>
+
     </View>
   );
 }
